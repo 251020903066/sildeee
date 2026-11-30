@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ST Cinema — Interactive OOP Presentation Deck (Nhóm 6)</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Ambient Background -->
+  <div class="bg-grid"></div>
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">OOP PROJECT</span>
+      <span class="brand-title">ST <span class="accent">CINEMA</span></span>
+    </div>
+    <div class="slide-dots" id="slideDots"></div>
+    <div class="controls">
+      <span class="slide-counter" id="slideCounter">01 / 10</span>
+      <button class="btn-icon" id="btnFullscreen" title="Toàn màn hình (Phím F)">⛶</button>
+    </div>
+  </header>
+
+  <!-- Main Presentation Stage -->
+  <main class="deck-container" id="deckContainer">
+
+    <!-- SLIDE 01: COVER -->
+    <section class="slide active" data-title="Trang Bìa">
+      <div class="cover-split-layout">
+        <!-- Left Hero Column -->
+        <div class="cover-left">
+          <div class="pill-tag-dark">ĐỒ ÁN MÔN HỌC: LẬP TRÌNH HƯỚNG ĐỐI TƯỢNG (OOP)</div>
+          <h1 class="hero-brand-title">ST CINEMA</h1>
+          <h2 class="hero-sub-heading">Hệ Thống Quản Lý &amp; Đặt Vé Rạp Chiếu Phim Đa Nền Tảng</h2>
+          <p class="hero-desc">
+            Thiết kế kiến trúc chuẩn <strong>OOP &amp; UML</strong>, áp dụng <span class="text-gold">Strategy Design Pattern</span> để tách biệt chính sách giá vé &amp; cổng thanh toán, vận hành đồng bộ trên cả <strong>Spring Boot Web</strong> và <strong>Java Swing Desktop</strong> chung CSDL MySQL.
+          </p>
+
+          <div class="tech-pills">
+            <span class="tech-pill">⚡ Java 17 OOP</span>
+            <span class="tech-pill">🧬 UML 2.5 Standard</span>
+            <span class="tech-pill gold-pill">🏅 Strategy Pattern</span>
+            <span class="tech-pill">🗄️ MySQL (cinema_db)</span>
+          </div>
+
+          <div class="cover-cta-row">
+            <button class="btn-cta-primary" id="btnStartPresentation">▶ Bắt Đầu Thuyết Trình</button>
+            <button class="btn-cta-secondary" id="btnJumpUml">🧬 Xem Sơ Đồ UML</button>
+          </div>
+        </div>
+
+        <!-- Right Team Card -->
+        <div class="cover-right-card">
+          <div class="team-card-header">
+            <div>
+              <div class="team-kicker">NHÓM THỰC HIỆN</div>
+              <h3 class="team-card-title">Nhóm 6 — Thành Viên Đồ Án</h3>
+            </div>
+            <span class="member-count-badge">3 Members</span>
+          </div>
+
+          <div class="member-list">
+            <div class="member-row">
+              <div class="avatar-box avatar-blue">VT</div>
+              <div class="member-info">
+                <div class="member-name-line">
+                  <span class="member-name-edit" contenteditable="true" spellcheck="false">VŨ LÊ KIÊN</span>
+                  <span class="leader-tag">LEADER</span>
+                </div>
+                <div class="member-role-desc">Kiến trúc OOP, UML &amp; Strategy Design Patterns</div>
+              </div>
+            </div>
+
+            <div class="member-row">
+              <div class="avatar-box avatar-purple">TV2</div>
+              <div class="member-info">
+                <div class="member-name-line">
+                  <span class="member-name-edit" contenteditable="true" spellcheck="false">ĐỖ QUANG BÁCH</span>
+                </div>
+                <div class="member-role-desc">Spring Boot Web, Thymeleaf &amp; Java Swing UI</div>
+              </div>
+            </div>
+
+            <div class="member-row">
+              <div class="avatar-box avatar-orange">TV3</div>
+              <div class="member-info">
+                <div class="member-name-line">
+                  <span class="member-name-edit" contenteditable="true" spellcheck="false">VŨ ĐỨC TRUNG</span>
+                </div>
+                <div class="member-role-desc">CSDL MySQL, SqlCinemaRepository &amp; Kiểm thử JUnit</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="team-card-footer">
+            📝 Click trực tiếp vào tên thành viên ở trên để chỉnh sửa ngay.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 02: OVERVIEW & 4 OOP PILLARS -->
+    <section class="slide" data-title="Tổng Quan & OOP">
+      <div class="slide-header">
+        <span class="step-badge">02 • BÀI TOÁN &amp; MỤC TIÊU</span>
+        <h2>Giải Quyết Bài Toán Thực Tế Bằng 4 Trụ Cột OOP</h2>
+      </div>
+      <div class="two-col-grid">
+        <div class="glass-panel">
+          <h3 class="panel-title">🎬 Bài Toán Nghiệp Vụ Rạp Phim</h3>
+          <ul class="feature-list">
+            <li><strong>Chống đặt trùng ghế (Concurrency/Validation):</strong> Kiểm tra trạng thái ghế theo từng <code>Showtime</code>, ném <code>BusinessException</code> ngay lập tức nếu ghế đã có người giữ.</li>
+            <li><strong>Chính sách giá linh hoạt:</strong> Áp dụng giảm giá tự động cho Khách thường, Sinh viên (-15%) và Thành viên VIP (-25%) mà không sửa code cốt lõi.</li>
+            <li><strong>Thanh toán đa kênh:</strong> Hỗ trợ Tiền mặt, Ví điện tử (MoMo/ZaloPay) và Chuyển khoản ngân hàng.</li>
+            <li><strong>Đồng bộ đa nền tảng:</strong> Dùng chung tầng Service &amp; MySQL cho cả nhân viên dùng Desktop Swing và khách đặt qua Web.</li>
+          </ul>
+        </div>
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <div class="pillar-icon">🔒</div>
+            <h4>Encapsulation (Đóng gói)</h4>
+            <p>Ẩn thuộc tính <code>private</code> trong các model (<code>Ticket</code>, <code>Payment</code>, <code>User</code>), kiểm soát truy cập qua getter/setter và validate dữ liệu đầu vào.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon">🧬</div>
+            <h4>Inheritance (Kế thừa)</h4>
+            <p>Lớp trừu tượng <code>User</code> định nghĩa định danh chung; <code>Customer</code> (điểm tích lũy, hạng thẻ) và <code>Staff</code> (mã nhân viên, ca trực) kế thừa và mở rộng.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon">🎭</div>
+            <h4>Polymorphism (Đa hình)</h4>
+            <p>Gọi phương thức chung <code>calculatePrice()</code> và <code>pay()</code> thông qua interface, tự động thực thi logic tương ứng tại runtime.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon">🧩</div>
+            <h4>Abstraction (Trừu tượng)</h4>
+            <p>Tách biệt đặc tả hành vi (<code>TicketPricePolicy</code>, <code>PaymentMethod</code>) khỏi chi tiết cài đặt cụ thể và tầng truy xuất SQL.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 03: LAYERED ARCHITECTURE -->
+    <section class="slide" data-title="Kiến Trúc Phân Tầng">
+      <div class="slide-header">
+        <span class="step-badge">03 • SYSTEM ARCHITECTURE</span>
+        <h2>Kiến Trúc Phân Tầng (4-Tier Layered Architecture)</h2>
+      </div>
+      <div class="arch-container">
+        <div class="arch-stack" id="archStack">
+          <div class="arch-layer active" data-layer="ui">
+            <div class="layer-num">TẦNG 1</div>
+            <div class="layer-info">
+              <h4>Presentation Layer (Dual UI)</h4>
+              <span>com.group6.web (Spring Boot + Thymeleaf) &amp; desktop.CinemaDesktopApp (Java Swing)</span>
+            </div>
+            <div class="layer-tag">View / Controller</div>
+          </div>
+          <div class="arch-arrow">⬇ Gọi nghiệp vụ qua DTO / Model</div>
+          <div class="arch-layer" data-layer="service">
+            <div class="layer-num">TẦNG 2</div>
+            <div class="layer-info">
+              <h4>Business Logic &amp; Strategy Layer</h4>
+              <span>BookingService, MovieService, PaymentService, service.policy.*, service.payment.*</span>
+            </div>
+            <div class="layer-tag">Core OOP</div>
+          </div>
+          <div class="arch-arrow">⬇ Truy vấn &amp; ánh xạ đối tượng</div>
+          <div class="arch-layer" data-layer="repo">
+            <div class="layer-num">TẦNG 3</div>
+            <div class="layer-info">
+              <h4>Data Access Layer (Repository)</h4>
+              <span>repository.SqlCinemaRepository (JDBC PreparedStatement, Transaction Management)</span>
+            </div>
+            <div class="layer-tag">Persistence</div>
+          </div>
+          <div class="arch-arrow">⬇ SQL Queries (JDBC Driver)</div>
+          <div class="arch-layer" data-layer="db">
+            <div class="layer-num">TẦNG 4</div>
+            <div class="layer-info">
+              <h4>Database Layer (MySQL)</h4>
+              <span>cinema_db.sql (users, movies, cinema_rooms, seats, showtimes, tickets, payments)</span>
+            </div>
+            <div class="layer-tag">Storage</div>
+          </div>
+        </div>
+
+        <div class="glass-panel arch-detail" id="archDetail"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 04: UML USE CASE DIAGRAM -->
+    <section class="slide" data-title="UML Use Case">
+      <div class="slide-header">
+        <span class="step-badge">04 • UML BEHAVIORAL MODEL</span>
+        <h2>Sơ Đồ Use Case Hệ Thống (Tương Tác Theo Vai Trò)</h2>
+      </div>
+      <div class="uml-toolbar">
+        <span>Lọc theo Tác nhân (Actor):</span>
+        <button class="filter-btn active" data-actor="all">Tất cả Vai Trò</button>
+        <button class="filter-btn" data-actor="customer">👤 Khách Hàng (Customer)</button>
+        <button class="filter-btn" data-actor="staff">🧑‍💼 Nhân Viên (Staff)</button>
+        <button class="filter-btn" data-actor="admin">🛡️ Quản Trị Viên (Manager)</button>
+      </div>
+
+      <div class="usecase-board">
+        <div class="actor-column">
+          <div class="actor-box" data-actor-node="customer">
+            <div class="stick-man">👤</div>
+            <strong>Customer</strong>
+            <small>Đặt vé trực tuyến</small>
+          </div>
+          <div class="actor-box" data-actor-node="staff">
+            <div class="stick-man">🧑‍💼</div>
+            <strong>Staff</strong>
+            <small>Bán vé tại quầy &amp; Soát vé</small>
+          </div>
+        </div>
+
+        <div class="system-boundary">
+          <div class="boundary-title">«System» ST Cinema Booking &amp; Management</div>
+          <div class="uc-grid">
+            <div class="uc-node" data-roles="customer staff admin">Đăng nhập / Xác thực</div>
+            <div class="uc-node" data-roles="customer staff">Xem danh sách Phim &amp; Suất chiếu</div>
+            <div class="uc-node" data-roles="customer staff">Chọn ghế &amp; Đặt vé (Booking)</div>
+            <div class="uc-node include-node" data-roles="customer staff">«include» Tính giá vé theo đối tượng</div>
+            <div class="uc-node include-node" data-roles="customer staff">«include» Thanh toán đa phương thức</div>
+            <div class="uc-node" data-roles="staff">Xác nhận thanh toán &amp; In vé</div>
+            <div class="uc-node" data-roles="admin">Quản lý Phim &amp; Phòng chiếu</div>
+            <div class="uc-node" data-roles="admin">Lập lịch Suất chiếu (Showtime)</div>
+            <div class="uc-node" data-roles="admin">Thống kê Doanh thu &amp; Tài khoản</div>
+          </div>
+        </div>
+
+        <div class="actor-column">
+          <div class="actor-box" data-actor-node="admin">
+            <div class="stick-man">🛡️</div>
+            <strong>Manager / Admin</strong>
+            <small>Quản lý toàn hệ thống</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 05: UML CLASS DIAGRAM (DOMAIN MODEL) -->
+    <section class="slide" data-title="UML Class Diagram">
+      <div class="slide-header-flex">
+        <div>
+          <span class="step-badge">05 // UML STRUCTURAL MODELING (DOMAIN ENTITIES)</span>
+          <h2>UML Class Diagram — Mô Hình Thực Thể Hệ Thống</h2>
+        </div>
+        <div class="hint-pill">👆 Bấm vào từng Class để xem thuộc tính &amp; quan hệ</div>
+      </div>
+
+      <div class="uml-v2-layout">
+        <!-- Left Diagram Box -->
+        <div class="uml-v2-board">
+          <!-- Inheritance Box -->
+          <div class="uml-inheritance-zone">
+            <div class="uml-v2-card abstract-card selected" data-class="User">
+              <div class="uml-stereo">«abstract»</div>
+              <div class="uml-cname">User</div>
+              <div class="uml-cprops"># id, fullName, email, phone</div>
+            </div>
+
+            <div class="uml-inherit-arrows">
+              <span>△ Kế thừa (extends)</span>
+              <span>△ Kế thừa (extends)</span>
+            </div>
+
+            <div class="uml-subclasses-row">
+              <div class="uml-v2-card sub-card" data-class="Customer">
+                <div class="uml-cname gold-text">Customer</div>
+                <div class="uml-cprops">
+                  - customerType (NORMAL/STUDENT/VIP)<br>
+                  - loyaltyPoints: int
+                </div>
+              </div>
+
+              <div class="uml-v2-card sub-card" data-class="Staff">
+                <div class="uml-cname cyan-text">Staff</div>
+                <div class="uml-cprops">
+                  - employeeCode: String<br>
+                  - position: String
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Entity Grid (2 rows x 3 cols) -->
+          <div class="uml-entities-grid">
+            <div class="uml-v2-card entity-card" data-class="Movie">
+              <div class="uml-card-top">
+                <span class="uml-cname cyan-text">Movie</span>
+                <span class="uml-rel-tag">1 ── * Showtime</span>
+              </div>
+              <div class="uml-cprops">
+                - id, title, genre<br>
+                - durationMinutes: int
+              </div>
+            </div>
+
+            <div class="uml-v2-card entity-card" data-class="CinemaRoom">
+              <div class="uml-card-top">
+                <span class="uml-cname cyan-text">CinemaRoom</span>
+                <span class="uml-rel-tag">1 ◆── * Seat</span>
+              </div>
+              <div class="uml-cprops">
+                - id, roomName<br>
+                - capacity: int
+              </div>
+            </div>
+
+            <div class="uml-v2-card entity-card" data-class="Seat">
+              <div class="uml-card-top">
+                <span class="uml-cname cyan-text">Seat</span>
+                <span class="uml-rel-tag">1 ── 0..1 Ticket</span>
+              </div>
+              <div class="uml-cprops">
+                - id, seatCode, type<br>
+                - basePrice: double
+              </div>
+            </div>
+
+            <div class="uml-v2-card entity-card" data-class="Showtime">
+              <div class="uml-card-top">
+                <span class="uml-cname cyan-text">Showtime</span>
+                <span class="uml-rel-tag">1 ── * Ticket</span>
+              </div>
+              <div class="uml-cprops">
+                - id, movie, room<br>
+                - startTime: LocalDateTime
+              </div>
+            </div>
+
+            <div class="uml-v2-card entity-card" data-class="Ticket">
+              <div class="uml-card-top">
+                <span class="uml-cname cyan-text">Ticket</span>
+                <span class="uml-rel-tag">1 ── 1 Payment</span>
+              </div>
+              <div class="uml-cprops">
+                - id, showtime, seat<br>
+                - finalPrice: double
+              </div>
+            </div>
+
+            <div class="uml-v2-card entity-card" data-class="Payment">
+              <div class="uml-card-top">
+                <span class="uml-cname cyan-text">Payment</span>
+                <span class="uml-rel-tag">Transaction</span>
+              </div>
+              <div class="uml-cprops">
+                - id, amount, method<br>
+                - status: String
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Class Inspector Panel -->
+        <div class="uml-v2-inspector" id="classInspectorV2"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 06: DESIGN PATTERNS (STRATEGY) -->
+    <section class="slide" data-title="Design Patterns">
+      <div class="slide-header">
+        <span class="step-badge">06 • DESIGN PATTERNS (STRATEGY)</span>
+        <h2>Áp Dụng Strategy Pattern Cho Giá Vé &amp; Thanh Toán</h2>
+      </div>
+      <div class="pattern-layout">
+        <div class="pattern-selector">
+          <button class="pattern-tab active" data-pattern="pricing">
+            <strong>1. TicketPricePolicy (Chiến Lược Giá Vé)</strong>
+            <span>NormalCustomer • Student (-15%) • Vip (-25%)</span>
+          </button>
+          <button class="pattern-tab" data-pattern="payment">
+            <strong>2. PaymentMethod (Chiến Lược Thanh Toán)</strong>
+            <span>CashPayment • EWalletPayment • BankTransfer</span>
+          </button>
+          <button class="pattern-tab" data-pattern="exception">
+            <strong>3. BusinessException (Xử Lý Ngoại Lệ Nghiệp Vụ)</strong>
+            <span>Custom RuntimeException kiểm soát luồng đặt vé</span>
+          </button>
+
+          <div class="mini-uml-card" id="patternUmlBox"></div>
+        </div>
+
+        <div class="code-viewer">
+          <div class="code-header">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="file-name" id="codeFileName">TicketPricePolicy.java</span>
+          </div>
+          <pre><code id="codeContent"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 07: UML SEQUENCE DIAGRAM -->
+    <section class="slide" data-title="UML Sequence">
+      <div class="slide-header">
+        <span class="step-badge">07 • UML INTERACTION MODEL</span>
+        <h2>Sequence Diagram: Luồng Xử Lý Đặt Vé (Booking Flow)</h2>
+      </div>
+      <div class="seq-controls">
+        <button class="btn-primary" id="btnSeqNext">▶ Bước Tiếp Theo</button>
+        <button class="btn-secondary" id="btnSeqAuto">⚡ Tự Động Chạy</button>
+        <button class="btn-secondary" id="btnSeqReset">↺ Làm Mới</button>
+        <span class="seq-status" id="seqStatus">Bước 0 / 6: Sẵn sàng mô phỏng luồng gọi hàm</span>
+      </div>
+
+      <div class="seq-board">
+        <div class="lifelines">
+          <div class="lifeline"><span>:UIController</span><div class="line"></div></div>
+          <div class="lifeline"><span>:BookingService</span><div class="line"></div></div>
+          <div class="lifeline"><span>:SqlRepository</span><div class="line"></div></div>
+          <div class="lifeline"><span>:TicketPricePolicy</span><div class="line"></div></div>
+          <div class="lifeline"><span>:PaymentService</span><div class="line"></div></div>
+        </div>
+
+        <div class="messages" id="seqMessages">
+          <div class="seq-step" data-step="1">
+            <span class="step-num">1</span>
+            <div class="msg-bar" style="left: 10%; width: 20%;">
+              bookTicket(showtimeId, seatCode, customer) ➔
+            </div>
+          </div>
+          <div class="seq-step" data-step="2">
+            <span class="step-num">2</span>
+            <div class="msg-bar" style="left: 30%; width: 20%;">
+              isSeatAvailable(showtimeId, seatCode) ➔
+            </div>
+          </div>
+          <div class="seq-step" data-step="3">
+            <span class="step-num">3</span>
+            <div class="msg-bar alt-msg" style="left: 30%; width: 20%;">
+              ⬅ [alt: booked == true] throw BusinessException
+            </div>
+          </div>
+          <div class="seq-step" data-step="4">
+            <span class="step-num">4</span>
+            <div class="msg-bar" style="left: 30%; width: 40%;">
+              calculatePrice(basePrice) ➔
+            </div>
+          </div>
+          <div class="seq-step" data-step="5">
+            <span class="step-num">5</span>
+            <div class="msg-bar" style="left: 30%; width: 60%;">
+              processPayment(amount, paymentMethod) ➔
+            </div>
+          </div>
+          <div class="seq-step" data-step="6">
+            <span class="step-num">6</span>
+            <div class="msg-bar success-msg" style="left: 10%; width: 40%;">
+              ⬅ saveTicket() &amp; return TicketReceipt
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 08: LIVE BOOKING & PRICING SIMULATOR -->
+    <section class="slide" data-title="Live Simulator">
+      <div class="slide-header">
+        <span class="step-badge">08 • INTERACTIVE LOGIC DEMO</span>
+        <h2>Live Simulator: Strategy Tính Giá &amp; Bắt Lỗi Trùng Ghế</h2>
+      </div>
+      <div class="sim-grid">
+        <div class="glass-panel">
+          <div class="screen-curve">MÀN HÌNH CHIẾU IMAX — PHÒNG 01</div>
+          <div class="seat-legend">
+            <span><i class="box std"></i> Thường (80k)</span>
+            <span><i class="box vip"></i> VIP (120k)</span>
+            <span><i class="box sel"></i> Đang chọn</span>
+            <span><i class="box bkd"></i> Đã đặt (Test lỗi)</span>
+          </div>
+          <div class="seat-matrix" id="seatMatrix"></div>
+        </div>
+
+        <div class="glass-panel sim-controls">
+          <h3>Cấu Hình Đối Tượng &amp; Thanh Toán</h3>
+          <label>1. Đối tượng khách hàng (TicketPricePolicy):</label>
+          <select id="simCustomerType" class="cyber-select">
+            <option value="normal">NormalCustomerPricePolicy (Giảm 0%)</option>
+            <option value="student">StudentPricePolicy (Giảm 15% - Sinh viên)</option>
+            <option value="vip">VipPricePolicy (Giảm 25% - Thành viên VIP)</option>
+          </select>
+
+          <label>2. Phương thức thanh toán (PaymentMethod):</label>
+          <select id="simPaymentMethod" class="cyber-select">
+            <option value="EWalletPayment">EWalletPayment (Ví điện tử MoMo)</option>
+            <option value="BankTransferPayment">BankTransferPayment (Chuyển khoản QR)</option>
+            <option value="CashPayment">CashPayment (Tiền mặt tại quầy)</option>
+          </select>
+
+          <div class="price-box">
+            <div>Ghế chọn: <strong id="simSelectedSeat">A1 (Thường)</strong></div>
+            <div>Giá gốc: <span id="simBasePrice">80,000 đ</span></div>
+            <div>Strategy áp dụng: <code id="simPolicyName">NormalCustomerPricePolicy</code></div>
+            <div class="final-price">Thành tiền: <span id="simFinalPrice">80,000 đ</span></div>
+          </div>
+
+          <div class="sim-actions">
+            <button class="btn-primary" id="btnConfirmBooking">✅ Xác Nhận Đặt Vé</button>
+            <button class="btn-danger" id="btnTriggerError">⚠️ Test Lỗi Trùng Ghế</button>
+          </div>
+
+          <div class="console-output" id="simConsole">
+            [READY] Chọn ghế bất kỳ trên sơ đồ để kiểm tra đa hình Strategy...
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 09: INTERACTIVE JUNIT TEST RUNNER -->
+    <section class="slide" data-title="Unit Test Runner">
+      <div class="slide-header">
+        <span class="step-badge">09 • AUTOMATED VERIFICATION</span>
+        <h2>Interactive Unit Test Runner (Kiểm Thử Xanh / Đỏ)</h2>
+      </div>
+      <div class="test-toolbar">
+        <button class="btn-primary" id="btnRunTests">▶ RUN ALL UNIT TESTS</button>
+        <label class="toggle-fail">
+          <input type="checkbox" id="chkSimulateDbFail" />
+          <span>Giả lập lỗi mất kết nối MySQL / Sai giá vé (Test Đỏ FAIL)</span>
+        </label>
+        <div class="test-summary" id="testSummary">Trạng thái: Chờ chạy kiểm thử (0/6)</div>
+      </div>
+
+      <div class="test-grid">
+        <div class="test-list" id="testList"></div>
+        <div class="terminal-box">
+          <div class="code-header">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="file-name">JUnit5 Console Output — STCinemaTestSuite</span>
+          </div>
+          <pre id="testTerminal">[INFO] Sẵn sàng chạy 6 test cases kiểm tra nghiệp vụ OOP ST Cinema...</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: DUAL UI SHOWCASE & CONCLUSION -->
+    <section class="slide" data-title="Demo Giao Diện">
+      <div class="slide-header">
+        <span class="step-badge">10 • DUAL UI &amp; TỔNG KẾT</span>
+        <h2>Giao Diện Thực Tế &amp; Hướng Phát Triển</h2>
+      </div>
+      <div class="showcase-grid">
+        <div class="glass-panel preview-panel">
+          <div class="preview-bar">
+            <div class="preview-tabs">
+              <button class="ui-tab active" data-ui="web">🌐 Web App (Spring Boot)</button>
+              <button class="ui-tab" data-ui="desktop">🖥️ Desktop App (Java Swing)</button>
+            </div>
+            <label class="btn-upload">
+              📷 Thay Ảnh Thật Của Bạn
+              <input type="file" id="imgUploader" accept="image/*" hidden />
+            </label>
+          </div>
+
+          <div class="preview-stage" id="previewStage">
+            <img id="uploadedScreenshot" alt="Ảnh giao diện thực tế" style="display:none;" />
+            <div id="defaultMockup" class="mockup-wrapper"></div>
+          </div>
+        </div>
+
+        <div class="glass-panel summary-panel">
+          <h3>✨ Kết Quả Đạt Được</h3>
+          <ul class="feature-list">
+            <li>Hoàn thiện kiến trúc OOP chuẩn 4 tính chất, tách biệt rõ ràng Model - Service - Repository.</li>
+            <li>Áp dụng thành công <strong>Strategy Pattern</strong> giúp mở rộng chính sách giá &amp; thanh toán dễ dàng.</li>
+            <li>Đồng bộ dữ liệu thời gian thực giữa <strong>Web</strong> và <strong>Desktop</strong> qua MySQL.</li>
+          </ul>
+          <h3>🚀 Hướng Phát Triển</h3>
+          <ul class="feature-list">
+            <li>Tích hợp mã QR vé điện tử và gửi vé tự động qua Email.</li>
+            <li>Bổ sung đặt combo Bắp/Nước và sơ đồ ghế đôi (Couple Seat).</li>
+          </ul>
+          <div class="qa-banner">
+            <strong>CẢM ƠN THẦY/CÔ VÀ CÁC BẠN ĐÃ LẮNG NGHE!</strong>
+            <span>Nhóm 06 sẵn sàng nhận câu hỏi &amp; demo trực tiếp trên IntelliJ IDEA.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation Controls -->
+  <footer class="bottom-nav">
+    <button class="nav-btn" id="btnPrev">← Trước</button>
+    <span class="current-topic" id="currentTopic">01. Trang Bìa</span>
+    <button class="nav-btn primary" id="btnNext">Tiếp Theo →</button>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
